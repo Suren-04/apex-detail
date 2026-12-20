@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Apex Detail — Estudio de detailing automotriz. Configura tu servicio, consulta disponibilidad real y solicita tu cita en menos de un minuto."
+    />
+    <meta name="theme-color" content="#090a0d" />
+    <title>Apex Detail — Configurador y Reserva de Detailing Automotriz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="storage.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#configurator" data-i18n="skipLink">Saltar al configurador</a>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a
+          href="#top"
+          class="brand"
+          aria-label="Apex Detail inicio"
+          data-i18n-aria="header.brandAria"
+        >
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect
+                x="1.5"
+                y="1.5"
+                width="33"
+                height="33"
+                rx="9"
+                fill="rgba(245, 158, 11, 0.1)"
+                stroke="rgba(245, 158, 11, 0.48)"
+                stroke-width="1.5"
+              />
+              <path
+                d="M18 7L27 27H22.4L18 16.5L13.6 27H9L18 7Z"
+                fill="#F59E0B"
+              />
+              <path
+                d="M14.2 22.8H21.8"
+                stroke="#090A0D"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Apex <span class="brand-accent">Detail</span></span>
+            <span class="brand-tagline" data-i18n="header.tagline">Estudio de Detailing Automotriz</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <span
+            class="header-hours"
+            aria-label="Horario de apertura"
+            data-i18n-aria="header.hoursAria"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="header.hours">Lun – Sáb · 09:00 – 20:00</span>
+          </span>
+
+          <div
+            id="langToggle"
+            class="lang-toggle"
+            role="group"
+            aria-label="Seleccionar idioma"
+            data-i18n-aria="header.langToggleAria"
+          >
+            <button
+              type="button"
+              class="lang-btn is-active"
+              data-lang="es"
+              aria-pressed="true"
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              class="lang-btn"
+              data-lang="en"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="openWorkshopBtn"
+            class="btn-workshop"
+            aria-haspopup="dialog"
+            aria-controls="workshopModal"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="17" rx="2" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+            </svg>
+            <span data-i18n="header.workshopBtn">Panel Taller</span>
+            <span
+              id="workshopCountBadge"
+              class="count-pill"
+              aria-label="Citas activas"
+              data-i18n-aria="header.workshopCountAria"
+            >0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="page-main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="hero.eyebrow">Cuidado de precisión · Presupuesto instantáneo</p>
+            <h1 class="hero-title">
+              <span data-i18n="hero.titleStart">Devuelve a tu coche su </span><span class="text-gradient" data-i18n="hero.titleAccent">brillo de showroom</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Configura el tratamiento a medida en 4 pasos, conoce el rango estimado al instante y
+              reserva tu franja horaria disponible sin llamadas.
+            </p>
+          </div>
+
+          <nav
+            class="stepper"
+            aria-label="Progreso del configurador"
+            data-i18n-aria="stepper.aria"
+          >
+            <button type="button" class="stepper-item is-active" data-step-target="step-1" id="stepper-1">
+              <span class="stepper-index" aria-hidden="true">01</span>
+              <span class="stepper-label" data-i18n="stepper.vehicle">Vehículo</span>
+            </button>
+            <span class="stepper-line" aria-hidden="true"></span>
+            <button type="button" class="stepper-item" data-step-target="step-2" id="stepper-2">
+              <span class="stepper-index" aria-hidden="true">02</span>
+              <span class="stepper-label" data-i18n="stepper.service">Servicio</span>
+            </button>
+            <span class="stepper-line" aria-hidden="true"></span>
+            <button type="button" class="stepper-item" data-step-target="step-3" id="stepper-3">
+              <span class="stepper-index" aria-hidden="true">03</span>
+              <span class="stepper-label" data-i18n="stepper.extras">Extras</span>
+            </button>
+            <span class="stepper-line" aria-hidden="true"></span>
+            <button type="button" class="stepper-item" data-step-target="step-4" id="stepper-4">
+              <span class="stepper-index" aria-hidden="true">04</span>
+              <span class="stepper-label" data-i18n="stepper.booking">Reserva</span>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Configurator -->
+      <section id="configurator" class="container configurator-layout">
+        <div class="steps-column">
+          <!-- Step 1: Vehicle Type -->
+          <article class="step-card" id="step-1" aria-labelledby="step-1-title">
+            <header class="step-header">
+              <span class="step-badge" aria-hidden="true">01</span>
+              <div class="step-heading">
+                <h2 id="step-1-title" class="step-title" data-i18n="steps.s1.title">Tipo de vehículo</h2>
+                <p class="step-desc" data-i18n="steps.s1.desc">
+                  La tarifa del servicio principal se ajusta según el tamaño y superficie a tratar.
+                </p>
+              </div>
+              <span class="step-status" id="status-step-1">Pendiente</span>
+            </header>
+            <div
+              id="vehicleGrid"
+              class="options-grid options-grid-2"
+              role="radiogroup"
+              aria-labelledby="step-1-title"
+            ></div>
+            <p class="field-error step-inline-error" id="vehicleError" role="alert" hidden></p>
+          </article>
+
+          <!-- Step 2: Main Service -->
+          <article class="step-card" id="step-2" aria-labelledby="step-2-title">
+            <header class="step-header">
+              <span class="step-badge" aria-hidden="true">02</span>
+              <div class="step-heading">
+                <h2 id="step-2-title" class="step-title" data-i18n="steps.s2.title">Servicio principal</h2>
+                <p class="step-desc" data-i18n="steps.s2.desc">
+                  Elige el nivel de limpieza, corrección o protección que necesita tu vehículo.
+                </p>
+              </div>
+              <span class="step-status" id="status-step-2">Pendiente</span>
+            </header>
+            <div
+              id="serviceGrid"
+              class="options-grid options-grid-2"
+              role="radiogroup"
+              aria-labelledby="step-2-title"
+            ></div>
+            <p class="field-error step-inline-error" id="serviceError" role="alert" hidden></p>
+          </article>
+
+          <!-- Step 3: Optional Extras -->
+          <article class="step-card" id="step-3" aria-labelledby="step-3-title">
+            <header class="step-header">
+              <span class="step-badge" aria-hidden="true">03</span>
+              <div class="step-heading">
+                <h2 id="step-3-title" class="step-title" data-i18n="steps.s3.title">Extras opcionales</h2>
+                <p class="step-desc" data-i18n="steps.s3.desc">
+                  Añade tratamientos específicos con tarifa fija. Puedes combinar varios o continuar
+                  sin extras.
+                </p>
+              </div>
+              <span class="step-status is-optional" id="status-step-3">Opcional</span>
+            </header>
+            <div
+              id="extrasGrid"
+              class="options-grid options-grid-extras"
+              role="group"
+              aria-labelledby="step-3-title"
+            ></div>
+          </article>
+
+          <!-- Step 4: Date, Time & Customer Form -->
+          <article class="step-card" id="step-4" aria-labelledby="step-4-title">
+            <header class="step-header">
+              <span class="step-badge" aria-hidden="true">04</span>
+              <div class="step-heading">
+                <h2 id="step-4-title" class="step-title" data-i18n="steps.s4.title">Fecha, hora y datos de solicitud</h2>
+                <p class="step-desc" data-i18n="steps.s4.desc">
+                  Disponible a partir de mañana de lunes a sábado. Los domingos permanecemos
+                  cerrados.
+                </p>
+              </div>
+              <span class="step-status" id="status-step-4">Pendiente</span>
+            </header>
+
+            <!-- Date Picker -->
+            <div class="agenda-block">
+              <div class="agenda-block-head">
+                <span class="agenda-label" data-i18n="agenda.selectDate">Selecciona una fecha</span>
+                <label class="date-input-wrap" for="bookingDate">
+                  <span class="date-input-label" data-i18n="agenda.otherDate">Otra fecha:</span>
+                  <input type="date" id="bookingDate" class="date-input" />
+                </label>
+              </div>
+
+              <div
+                id="quickDates"
+                class="quick-dates"
+                role="listbox"
+                aria-label="Próximas fechas disponibles"
+                data-i18n-aria="agenda.quickDatesAria"
+              ></div>
+
+              <p class="field-error" id="dateError" role="alert" hidden></p>
+            </div>
+
+            <!-- Time Slots -->
+            <div class="agenda-block">
+              <div class="agenda-block-head">
+                <span class="agenda-label">
+                  <span data-i18n="agenda.timeSlot">Franja horaria</span>
+                  <span id="selectedDateReadable" class="agenda-date-pill"></span>
+                </span>
+                <span class="slot-legend" aria-hidden="true">
+                  <span class="legend-item"><i class="dot dot-free"></i><span data-i18n="agenda.legendFree">Libre</span></span>
+                  <span class="legend-item"><i class="dot dot-busy"></i><span data-i18n="agenda.legendBusy">Ocupado</span></span>
+                </span>
+              </div>
+
+              <div
+                id="timeSlotsGrid"
+                class="slots-grid"
+                role="radiogroup"
+                aria-label="Franjas horarias"
+                data-i18n-aria="agenda.timeSlotsAria"
+              ></div>
+
+              <p class="form-disclaimer" style="margin-top: 10px;" data-i18n="agenda.receptionNote">
+                La franja seleccionada corresponde a la hora de recepción y entrega del vehículo en el taller.
+              </p>
+
+              <p class="field-error" id="slotError" role="alert" hidden></p>
+            </div>
+
+            <!-- Form -->
+            <form id="bookingForm" class="booking-form" novalidate>
+              <div class="form-divider">
+                <span data-i18n="form.divider">Tus datos de contacto</span>
+              </div>
+
+              <div id="formAlert" class="form-alert" role="alert" hidden></div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="customerName" class="field-label">
+                    <span data-i18n="form.nameLabel">Nombre completo</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    class="field-input"
+                    placeholder="Ej. Laura Martínez"
+                    data-i18n-placeholder="form.namePlaceholder"
+                    autocomplete="name"
+                    required
+                  />
+                  <p class="field-error" id="nameError" role="alert" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="customerContact" class="field-label">
+                    <span data-i18n="form.contactLabel">Teléfono o email</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="customerContact"
+                    name="customerContact"
+                    class="field-input"
+                    placeholder="Ej. 612 345 678 o nombre@correo.es"
+                    data-i18n-placeholder="form.contactPlaceholder"
+                    autocomplete="off"
+                    required
+                  />
+                  <p class="field-error" id="contactError" role="alert" hidden></p>
+                </div>
+
+                <div class="field field-full">
+                  <label for="carModel" class="field-label">
+                    <span data-i18n="form.carModelLabel">Marca y modelo del coche</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="carModel"
+                    name="carModel"
+                    class="field-input"
+                    placeholder="Ej. Audi A3 Sportback 2022"
+                    data-i18n-placeholder="form.carModelPlaceholder"
+                    required
+                  />
+                  <p class="field-error" id="carModelError" role="alert" hidden></p>
+                </div>
+
+                <div class="field field-full">
+                  <label for="customerNotes" class="field-label">
+                    <span data-i18n="form.notesLabel">Notas opcionales</span> <span class="optional-tag" data-i18n="form.notesOptionalTag">(opcional)</span>
+                  </label>
+                  <textarea
+                    id="customerNotes"
+                    name="customerNotes"
+                    class="field-input field-textarea"
+                    rows="3"
+                    placeholder="Indica detalles útiles: manchas concretas, pelos de mascota, acabado mate, hora de recogida..."
+                    data-i18n-placeholder="form.notesPlaceholder"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <p class="form-disclaimer" data-i18n="form.disclaimer">
+                  Sin pago anticipado. Confirmaremos tu recepción tras revisar el estado del vehículo.
+                </p>
+                <button type="submit" id="submitBookingBtn" class="btn-primary btn-submit">
+                  <span data-i18n="form.submit">Confirmar solicitud de cita</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </article>
+        </div>
+
+        <!-- Sticky Summary Panel (Desktop) -->
+        <aside
+          id="summaryAside"
+          class="summary-aside"
+          aria-label="Resumen de tu configuración"
+          data-i18n-aria="summary.aria"
+        >
+          <div class="summary-card">
+            <div class="summary-card-head">
+              <div>
+                <p class="summary-eyebrow" data-i18n="summary.eyebrow">Tu presupuesto</p>
+                <h2 class="summary-title" data-i18n="summary.title">Resumen estimado</h2>
+              </div>
+              <span class="summary-chip" id="summaryDurationChip">~0h</span>
+            </div>
+
+            <div class="summary-price-box" aria-live="polite">
+              <span class="summary-price-label" data-i18n="summary.rangeLabel">Rango estimado</span>
+              <div class="summary-price-value" id="summaryPriceRange">Elige vehículo y servicio</div>
+              <p class="summary-price-note" data-i18n="summary.rangeNote">Precio estimado (±5%, redondeado a 5€)</p>
+            </div>
+
+            <ul class="summary-breakdown" id="summaryBreakdown"></ul>
+
+            <div class="summary-appointment-box" id="summaryAppointmentBox">
+              <span class="summary-appt-label" data-i18n="summary.appointmentLabel">Cita seleccionada</span>
+              <span class="summary-appt-value" id="summaryDateTime">Pendiente de elegir fecha y hora</span>
+            </div>
+
+            <button type="button" id="summaryActionBtn" class="btn-primary btn-full">
+              Elegir tipo de vehículo
+            </button>
+
+            <div class="summary-trust">
+              <span data-i18n="summary.trust1">Productos pH neutro</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="summary.trust2">Iluminación LED de inspección</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <strong>Apex Detail</strong>
+          <span data-i18n="footer.tagline">Estudio de detailing automotriz</span>
+        </div>
+        <p class="footer-demo-note" data-i18n="footer.demoNote">Modo demo: los datos se guardan localmente en tu navegador</p>
+        <button
+          type="button"
+          id="footerWorkshopBtn"
+          class="footer-link-btn"
+          aria-haspopup="dialog"
+          aria-controls="workshopModal"
+          data-i18n="header.workshopBtn"
+        >
+          Panel Taller
+        </button>
+      </div>
+    </footer>
+
+    <!-- Mobile Sticky Summary Bar -->
+    <div
+      id="mobileSummaryBar"
+      class="mobile-summary-bar"
+      aria-label="Resumen móvil"
+      data-i18n-aria="summary.mobileAria"
+    >
+      <button
+        type="button"
+        id="mobileDrawerToggle"
+        class="mobile-summary-info"
+        aria-expanded="false"
+        aria-controls="mobileSummaryDrawer"
+      >
+        <span class="mobile-price-row">
+          <strong id="mobilePriceRange">Configura tu cita</strong>
+          <svg
+            class="chevron-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </span>
+        <span class="mobile-meta-row" id="mobileDurationMeta">
+          Paso 1: elige tu vehículo y servicio
+        </span>
+      </button>
+      <button type="button" id="mobileActionBtn" class="btn-primary btn-mobile-cta">
+        Continuar
+      </button>
+    </div>
+
+    <!-- Mobile Expandable Summary Drawer -->
+    <div
+      id="mobileSummaryDrawer"
+      class="drawer-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mobileDrawerTitle"
+      hidden
+    >
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <h3 id="mobileDrawerTitle" data-i18n="summary.drawerTitle">Resumen de tu presupuesto</h3>
+          <button
+            type="button"
+            id="closeMobileDrawerBtn"
+            class="icon-close"
+            aria-label="Cerrar resumen"
+            data-i18n-aria="summary.drawerCloseAria"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="drawer-body">
+          <div class="summary-price-box">
+            <span class="summary-price-label" data-i18n="summary.rangeLabel">Rango estimado</span>
+            <div class="summary-price-value" id="drawerPriceRange">Elige vehículo y servicio</div>
+            <p class="summary-price-note" id="drawerDurationNote">
+              Duración aproximada pendiente
+            </p>
+          </div>
+          <ul class="summary-breakdown" id="drawerBreakdown"></ul>
+          <div class="summary-appointment-box">
+            <span class="summary-appt-label" data-i18n="summary.appointmentLabel">Cita seleccionada</span>
+            <span class="summary-appt-value" id="drawerDateTime">Pendiente de elegir fecha y hora</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div
+      id="confirmationModal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmTitle"
+      hidden
+    >
+      <div class="modal-dialog modal-confirmation">
+        <button
+          type="button"
+          class="icon-close modal-close"
+          data-close-modal="confirmationModal"
+          aria-label="Cerrar confirmación"
+          data-i18n-aria="confirm.closeAria"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="confirm-header">
+          <div class="confirm-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <span class="confirm-ref-badge" id="confirmRef">APX-0000</span>
+            <h2 id="confirmTitle" class="modal-title" data-i18n="confirm.title">¡Solicitud registrada!</h2>
+            <p class="modal-subtitle" data-i18n="confirm.subtitle">
+              Tu franja horaria ha quedado bloqueada. Copia el resumen para enviarlo por WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <div id="confirmDetails" class="confirm-details"></div>
+
+        <div class="whatsapp-box">
+          <div class="whatsapp-box-head">
+            <span data-i18n="confirm.whatsappHeading">Mensaje listo para WhatsApp</span>
+          </div>
+          <pre id="whatsappPreview" class="whatsapp-preview"></pre>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="copyWhatsappBtn" class="btn-primary">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <span id="copyWhatsappLabel" data-i18n="confirm.copyBtn">Copiar mensaje para WhatsApp</span>
+          </button>
+          <button type="button" id="newBookingBtn" class="btn-secondary" data-i18n="confirm.newBookingBtn">
+            Hacer otra reserva
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Taller Modal -->
+    <div
+      id="workshopModal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="workshopTitle"
+      hidden
+    >
+      <div class="modal-dialog modal-workshop">
+        <div class="modal-header-bar">
+          <div>
+            <div class="workshop-title-row">
+              <h2 id="workshopTitle" class="modal-title" data-i18n="workshop.title">Panel Taller</h2>
+              <span id="workshopModalCount" class="count-pill count-pill-lg">0 citas</span>
+            </div>
+            <p class="modal-subtitle" data-i18n="workshop.subtitle">
+              Agenda ordenada cronológicamente. Al cancelar una cita se libera el hueco al instante.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="icon-close"
+            data-close-modal="workshopModal"
+            aria-label="Cerrar Panel Taller"
+            data-i18n-aria="workshop.closeAria"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="workshop-toolbar">
+          <span class="workshop-toolbar-note" data-i18n="workshop.toolbarNote">
+            Los cambios se reflejan inmediatamente en el selector de horarios.
+          </span>
+          <button type="button" id="restoreDemoBtn" class="btn-secondary btn-sm">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span data-i18n="workshop.restoreDemo">Restaurar demo</span>
+          </button>
+        </div>
+
+        <div id="workshopList" class="workshop-list"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
